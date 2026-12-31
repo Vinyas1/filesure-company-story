@@ -1,0 +1,15 @@
+# Dependencies, builds, and test output
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+
+# Local benchmark artifacts and browser caches
+*.local
+
+# Local configuration and credentials
+.vercel/
+.env
+.env.*
+.envrc
