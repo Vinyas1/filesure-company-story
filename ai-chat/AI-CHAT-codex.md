@@ -983,14 +983,14 @@ MILESTONE 4 READY FOR REVIEW.
 > <details><summary>Created a file, edited 4 files, ran 3 commands, searched the web</summary>
 >
 > - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
-> Get-Content -LiteralPath .gitignore,README.md,package.json
-> rg --files --hidden -g '!node_modules' -g '!dist' -g '!test-results' -g '!*.local/**' -g '!.git/**' -g '!ai-chats/**'
-> Get-FileHash -LiteralPath filings.json -Algorithm SHA256`
->
-> - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
 > Get-ChildItem -Force | Select-Object Name,Mode,Length
 >  git rev-parse --show-toplevel
 >  git status --short --branch`
+>
+> - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
+> Get-Content -LiteralPath .gitignore,README.md,package.json
+> rg --files --hidden -g '!node_modules' -g '!dist' -g '!test-results' -g '!*.local/**' -g '!.git/**' -g '!ai-chats/**'
+> Get-FileHash -LiteralPath filings.json -Algorithm SHA256`
 >
 > Searched the web for `site:vercel.com/docs node.js versions package.json engines.node overrides project settings 22 node range latest ...`
 >
@@ -1010,17 +1010,8 @@ MILESTONE 4 READY FOR REVIEW.
 >
 > The project folder has no Git repository yet. I also found that the previous Node range allowed versions newer than 22, which Vercel can select even when the dashboard says 22. I’ve constrained the package engine to Node 22 and recorded the requested Vite build settings in `vercel.json`.
 >
-> <details><summary>Created a file, ran 5 commands</summary>
+> <details><summary>Created a file, ran 4 commands</summary>
 >
-> - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
-> npm.cmd ci --offline --no-audit --no-fund
-> if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-> npm.cmd run build
-> if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-> Get-Item -LiteralPath dist/index.html
-> Get-ChildItem -LiteralPath dist/assets -Filter 'dataset.worker-*.js'
-> npm.cmd test
-> exit $LASTEXITCODE`
 > - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
 > $projectRoot = (Get-Location).Path
 > $auditGit = Join-Path $projectRoot 'release-audit.local\milestone5-index.git'
@@ -1044,6 +1035,15 @@ MILESTONE 4 READY FOR REVIEW.
 > if ($LASTEXITCODE -eq 1) { 'No runtime environment access or network markers found in the application source.' } elseif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 > 'Chat folder entries: ' + @(Get-ChildItem -LiteralPath ai-chats -Force).Count
 > Get-FileHash -LiteralPath filings.json -Algorithm SHA256`
+> - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
+> npm.cmd ci --offline --no-audit --no-fund
+> if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+> npm.cmd run build
+> if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+> Get-Item -LiteralPath dist/index.html
+> Get-ChildItem -LiteralPath dist/assets -Filter 'dataset.worker-*.js'
+> npm.cmd test
+> exit $LASTEXITCODE`
 > - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
 > Get-CimInstance Win32_Process -Filter "Name='node.exe'" | Where-Object { $_.CommandLine -like '*filesure-company-story*' } | ForEach-Object { [pscustomobject]@{ PID=$_.ProcessId; Parent=$_.ParentProcessId; Vite=($_.CommandLine -match 'vite'); Playwright=($_.CommandLine -match 'playwright') } }
 > Test-Path -LiteralPath node_modules/.bin/vite.cmd
@@ -1072,6 +1072,13 @@ MILESTONE 4 READY FOR REVIEW.
 > 'Chat folder entries: ' + @(Get-ChildItem -LiteralPath ai-chats -Force).Count
 > Get-FileHash -LiteralPath filings.json -Algorithm SHA256`
 > - Wrote `./.gitattributes` (+1 -0)
+>
+> </details>
+>
+> The prospective commit contains 45 files. The ignore checks excluded generated output and local configuration, the credential scan found no common signatures, and the staged `filings.json` matches the original bytes. A locked Windows dependency blocked a clean install in the working folder, so I’m verifying the exact staged files in an isolated copy.
+>
+> <details><summary>Ran 3 commands</summary>
+>
 > - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
 > $projectRoot = (Get-Location).Path
 > $auditGit = Join-Path $projectRoot 'release-audit.local\milestone5-index.git'
@@ -1103,13 +1110,8 @@ MILESTONE 4 READY FOR REVIEW.
 > robocopy.exe (Join-Path $releaseBuild 'node_modules') (Join-Path $projectRoot 'node_modules') /E /XC /XN /XO /NFL /NDL /NJH /NJS /NP /R:0 /W:0
 > if ($LASTEXITCODE -ge 8) { exit $LASTEXITCODE }
 > exit 0`
->
-> </details>
->
-> The prospective commit contains 45 files. The ignore checks excluded generated output and local configuration, the credential scan found no common signatures, and the staged `filings.json` matches the original bytes. A locked Windows dependency blocked a clean install in the working folder, so I’m verifying the exact staged files in an isolated copy.
->
-> <details><summary>Ran 2 commands</summary>
->
+> - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
+> rg -n '"node_modules/(@rollup/rollup-linux-x64-gnu|@tailwindcss/oxide-linux-x64-gnu|@esbuild/linux-x64|lightningcss-linux-x64-gnu)"' package-lock.json`
 > - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
 > $projectRoot = (Get-Location).Path
 > $expected = Join-Path $projectRoot 'release-audit.local\milestone5-build'
@@ -1123,8 +1125,6 @@ MILESTONE 4 READY FOR REVIEW.
 > Get-FileHash -LiteralPath filings.json -Algorithm SHA256 | Select-Object -ExpandProperty Hash
 > 'Git initialized in project root: ' + (Test-Path -LiteralPath .git)
 > 'Chat folder entries: ' + @(Get-ChildItem -LiteralPath ai-chats -Force).Count`
-> - Ran `Set-Location -LiteralPath 'E:\filesure-company-story'
-> rg -n '"node_modules/(@rollup/rollup-linux-x64-gnu|@tailwindcss/oxide-linux-x64-gnu|@esbuild/linux-x64|lightningcss-linux-x64-gnu)"' package-lock.json`
 >
 > </details>
 </details>
@@ -1181,3 +1181,111 @@ git push -u origin main
 - [ ] GitHub repository published and Vercel production URL verified after approval.
 
 READY FOR GITHUB AND VERCEL.
+
+> Refine the Company Journey redesign before implementation.
+>
+>
+>
+> FINAL UX DECISION:
+>
+>
+>
+> Remove the Story View / All Filings toggle completely.
+>
+>
+>
+> Keep ONLY the chronological Story View as the permanent Company Journey interface.
+>
+>
+>
+> Keep these five category filters:
+>
+> 1. All
+> 2. Financials
+> 3. Ownership
+> 4. Leadership
+> 5. Loans
+>
+> For the bundled filings.json, the raw source-row counts are:
+>
+> - All: 19
+> - Financials: 10 Accounts rows
+> - Ownership: 3 Annual Returns + 1 Share Allotment = 4
+> - Leadership: 1 Incorporation + 2 director changes = 3
+> - Loans: 1 Loan Registered + 1 Loan Repaid = 2
+>
+> These counts must be derived dynamically for uploaded datasets. They are not the number of grouped milestone cards.
+>
+>
+>
+> KEEP:
+>
+> - Search by filing ID, type, person or lender.
+> - Oldest First / Newest First sorting.
+> - Concise, source-driven chronological milestone cards.
+> - Related filing grouping.
+> - Clearly visible source references.
+> - Responsive layout.
+> - Accessible controls.
+> - Pagination for long histories.
+> - Empty search results and reset filters.
+> - Clear distinction between filing dates and financial years.
+>
+> IMPORTANT:
+>
+> - Apply category filtering to source events BEFORE creating grouped milestone cards so mixed-category cards don't leak unrelated events.
+> - All milestones must be derived from the active CompanyReport, including newly uploaded datasets.
+> - Every underlying source must remain accessible via the Evidence Inspector and Data Lens.
+> - Preserve duplicates, revisions, loan chronology cautions and uncertainty.
+> - Don't change financial calculations, source data or unrelated website sections.
+> - Keep the existing premium light-themed design.
+> - Do not implement an alternate All Filings view.
+> - Add tests and verify the production build.
+>
+> After completion, report actual milestone counts for each category, test results, and any remaining issues.
+
+<details><summary>4 previous messages</summary>
+
+> I’ll make the Company Journey a single chronological view, with filters applied to source events before grouping. I’ll verify both the source-row counts and the resulting milestone counts against the bundled file.
+>
+> <details><summary>Created 3 files, edited 4 files, ran 6 commands</summary>
+>
+> - Ran `Get-Content src/app/CompanyJourney.tsx; Get-Content src/app/Pagination.tsx; Get-Content src/app/presentation.ts; rg -n 'Journey|journey|Timeline' tests e2e src/app/BusinessBrief.tsx src/styles.css src/product.css`
+> - Ran `Get-Content src/domain/types.ts; Get-Content filings.json -Raw; Get-Content playwright.config.ts; Get-ChildItem -Force | Select-Object Name`
+> - Wrote `./src/app/journey.ts` (+80 -0)
+> - Wrote `./src/app/CompanyJourney.tsx` (+107 -44)
+> - Wrote `./src/app/journey.ts` (+9 -10)
+> - Wrote `./src/styles.css` (+20 -9)
+> - Ran `rg -n "searchbox|journey-" e2e tests; rg -n 'CompanyJourney' src/app/App.tsx`
+> - Wrote `./e2e/journey.e2e.ts` (+58 -0)
+> - Wrote `./e2e/product.e2e.ts` (+1 -1)
+> - Wrote `./src/app/CompanyJourney.tsx` (+5 -3)
+> - Wrote `./tests/journey.test.ts` (+51 -0)
+> - Ran `$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path (Get-Location) 'playwright-browsers.local'; npm.cmd run test:e2e`
+> - Ran `npm.cmd run build`
+> - Ran `git status --short; Get-FileHash -LiteralPath filings.json; npm.cmd test`
+>
+> </details>
+>
+> The bundled file yields 13 milestones from 19 source rows. Financials shows 8 milestones from 10 rows because related filings share cards. The build passed, and the browser suite is checking the filters, evidence links, and uploaded histories across all three engines.
+>
+> <details><summary>Ran a command</summary>
+>
+> - Ran `git -c core.excludesFile= diff --check; git -c core.excludesFile= diff --stat; Get-FileHash -LiteralPath filings.json -Algorithm SHA256`
+>
+> </details>
+</details>
+
+Company Journey now has one permanent chronological Story View. Category and search filters apply before related filings are grouped, so a filtered card only shows matching filings. Category counts are derived from the active dataset’s original rows, including duplicates.
+
+| Category | Bundled source rows | Milestone cards |
+|---|---:|---:|
+| All | 19 | 13 |
+| Financials | 10 | 8 |
+| Ownership | 4 | 4 |
+| Leadership | 3 | 2 |
+| Loans | 2 | 2 |
+
+Search covers filing ID, type, person, and lender. The view supports both sort orders, pagination, and filter reset. Cards distinguish filing dates from financial years and preserve source references, revision labels, and loan chronology cautions. The source data and financial calculations were untouched.
+
+**Verification.** All 69 Vitest tests and 48 Playwright tests passed across Chromium, Firefox, and WebKit. TypeScript and the production build passed. The existing upstream Zod build warnings remain.
