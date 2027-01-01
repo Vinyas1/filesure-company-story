@@ -70,7 +70,7 @@ test('empty and partial datasets have distinct usable states and preserve source
   await expect(page.locator('.kpi-card').filter({ hasText: 'Reported revenue' })).toContainText('₹2.2 L')
   await expect(page.locator('#integrity')).toContainText('Unsupported monetary unit')
   await expect(page.locator('#integrity')).toContainText('Unfamiliar form')
-  await page.getByRole('searchbox').fill('custom form')
+  await page.locator('#lens').getByRole('searchbox').fill('custom form')
   await expect(page.locator('#lens').getByRole('status')).toContainText('1 of 3 source rows')
   await expect(page.getByLabel('Raw source filing JSON')).toContainText('proprietary_value')
 })

@@ -128,16 +128,29 @@ td .evidence-links { display: flex; margin-top: 4px; }
 .table-note { display: block; color: var(--amber-ink); }
 .table-gap { background: #fcf4e5; color: var(--amber-ink); }
 
-.journey-list { padding: 3px 13px; }
-.journey-day + .journey-day { border-top: 1px solid var(--line); }
-.journey-day { display: grid; gap: 8px; padding: 11px 0; }
+.journey-controls { display: grid; gap: 8px; padding: 14px; }
+.journey-categories { display: flex; flex-wrap: wrap; gap: 6px; }
+.journey-categories button { min-height: 37px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.journey-categories button:hover { border-color: var(--teal); }
+.journey-categories [aria-pressed="true"] { background: var(--teal-soft); border-color: #accac1; color: var(--teal-ink); }
+.journey-categories span { margin-left: 3px; font-size: 11px; }
+.journey-controls p, .journey-results { color: var(--muted); font-size: 12px; }
+.journey-search-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; }
+.journey-search-controls > :first-child { flex: 1 1 205px; min-width: 0; }
+.journey-search-controls select { min-height: 39px; margin-top: 4px; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--canvas); font-size: 12px; }
+.journey-results { margin: 9px 0; }
+.journey-list { display: grid; gap: 8px; }
+.journey-day { display: grid; gap: 8px; padding: 13px; }
 .journey-day time { display: flex; align-items: center; gap: 6px; width: fit-content; color: var(--muted); font-size: 12px; font-weight: 620; }
 .journey-day time span { font-weight: 480; }
 .journey-events { display: grid; gap: 12px; }
+.journey-events h3 { font-size: 15px; font-weight: 680; }
 .journey-event { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 9px; align-items: start; }
+.journey-event + .journey-event { padding-top: 8px; border-top: 1px solid var(--line); }
 .journey-icon { display: grid; width: 29px; height: 29px; place-items: center; background: var(--teal-soft); color: var(--teal-ink); border-radius: 7px; }
 .journey-title { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.journey-title h3 { font-size: 13px; font-weight: 670; }
+.journey-title strong { font-size: 13px; font-weight: 670; }
+.journey-body time { margin-top: 3px; }
 .journey-body p { margin-top: 2px; font-size: 12px; color: var(--muted); }
 .journey-event > .evidence-links { grid-column: 2; }
 .fy-tag { padding: 2px 5px; border-radius: 4px; background: #f0f0eb; color: var(--muted); font-size: 10px; white-space: nowrap; }
@@ -200,9 +213,8 @@ td .evidence-links { display: flex; margin-top: 4px; }
   .container { width: min(100% - 48px, 1160px); }
   .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .integrity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .journey-list { padding-inline: 18px; }
-  .journey-day { grid-template-columns: 112px minmax(0, 1fr); gap: 10px; }
-  .journey-day time { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .journey-day { grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding-inline: 18px; }
+  .journey-date time { flex-direction: column; align-items: flex-start; gap: 1px; }
   .journey-event { grid-template-columns: auto minmax(0, 1fr) auto; }
   .journey-event > .evidence-links { grid-column: auto; }
 }
@@ -226,8 +238,7 @@ td .evidence-links { display: flex; margin-top: 4px; }
   .chart-frame { height: 300px; padding-inline: 8px 15px; }
   .chart-footer { padding-inline: 21px; }
   .financial-table summary { padding-inline: 21px; }
-  .journey-list { padding-inline: 22px; }
-  .journey-day { grid-template-columns: 135px minmax(0, 1fr); }
+  .journey-day { grid-template-columns: 135px minmax(0, 1fr); padding-inline: 22px; }
   .integrity-grid { gap: 14px; }
   .issue-card { padding: 17px 19px; }
 }
